@@ -1,17 +1,10 @@
 name: test
 
-on:
-  push:
-    branches:
-    - main
-  pull_request:
-    branches:
-    - main
-    - rel/4-x
+on: push
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       DB_NAME: import_export
       IMPORT_EXPORT_POSTGRESQL_USER: postgres
@@ -80,7 +73,7 @@ jobs:
   coveralls:
     name: Indicate completion to coveralls.io
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     container: python:3-slim
     steps:
       - name: Finished
